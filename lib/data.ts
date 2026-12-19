@@ -46,7 +46,10 @@ export const projectGroups: ProjectGroup[] = [
           "Defended successfully and revised the system and manuscript against panel recommendations.",
         ],
         tech: ["ERD", "DFD", "Use Case", "Activity Diagram", "Requirements"],
-        links: [{ label: "Source", href: "https://github.com/akumabaito-beep/CaterFlex", kind: "code" }],
+        links: [
+          { label: "Live site", href: "https://caterflex.vercel.app/", kind: "live" },
+          { label: "Source", href: "https://github.com/akumabaito-beep/CaterFlex", kind: "code" },
+        ],
       },
       {
         title: "EvenTory",
@@ -58,7 +61,10 @@ export const projectGroups: ProjectGroup[] = [
           "Includes an admin dashboard for monitoring bookings, items, packages and key business metrics.",
         ],
         tech: ["Web app", "Booking", "Admin dashboard"],
-        links: [{ label: "Source", href: "https://github.com/Nyakiraa/eventory_", kind: "code" }],
+        links: [
+          { label: "Live site", href: "https://even-tory.vercel.app/", kind: "live" },
+          { label: "Source", href: "https://github.com/Nyakiraa/eventory_", kind: "code" },
+        ],
       },
       {
         title: "Saute-Simmer",
@@ -153,7 +159,10 @@ export const projectGroups: ProjectGroup[] = [
           "Produced DFDs, architecture diagrams, JSON data structures and UI prompts for a Smart Healthcare Management group project.",
         ],
         tech: ["DFD", "Architecture diagrams", "JSON"],
-        links: [{ label: "Source", href: "https://github.com/AKUMAZI/Billing-Finance", kind: "code" }],
+        links: [
+          { label: "Live site", href: "https://billing-finance.vercel.app/", kind: "live" },
+          { label: "Source", href: "https://github.com/AKUMAZI/Billing-Finance", kind: "code" },
+        ],
       },
     ],
   },
