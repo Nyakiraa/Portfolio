@@ -42,26 +42,6 @@ html {
   scroll-behavior: smooth;
 }
 
-.bg-orange-accent {
-  background-color: hsl(var(--orange-accent));
-}
-
-.text-orange-accent {
-  color: hsl(var(--orange-accent));
-}
-
-.border-orange-accent {
-  border-color: hsl(var(--orange-accent));
-}
-
-.hover\:bg-orange-accent:hover {
-  background-color: hsl(var(--orange-accent));
-}
-
-.hover\:text-orange-accent:hover {
-  color: hsl(var(--orange-accent));
-}
-
 /* Smooth transitions for all interactive elements */
 * {
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow,
