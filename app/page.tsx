@@ -5,7 +5,7 @@ import { ExternalLink, Github, Linkedin, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { coursework, profile, projectGroups, skillGroups, type Project } from "@/lib/data"
+import { coursework, keyCoursework, profile, projectGroups, skillGroups, type Project } from "@/lib/data"
 
 const navLinks = [
   { href: "#home", label: "Home" },
@@ -36,15 +36,21 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <Card className="group bg-gradient-to-br from-gray-800 to-gray-900 border-gray-700 shadow-xl hover:border-orange-accent/30 overflow-hidden h-full flex flex-col">
       {project.image ? (
-        <div className="relative h-40 overflow-hidden">
+        <div className="relative aspect-video overflow-hidden" style={project.image.bg ? { backgroundColor: project.image.bg } : undefined}>
           <Image
             src={project.image.src}
             alt={project.image.alt}
-            width={600}
-            height={300}
-            className="w-full h-full object-cover opacity-60 group-hover:opacity-80"
+            width={800}
+            height={450}
+            className={
+              project.image.fit === "contain"
+                ? "w-full h-full object-contain"
+                : project.image.fit === "cover"
+                  ? "w-full h-full object-cover"
+                  : "w-full h-full object-cover opacity-60 group-hover:opacity-80"
+            }
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent" />
+          {!project.image.fit && <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent" />}
         </div>
       ) : null}
       <CardContent className="p-6 flex flex-col flex-1 gap-4">
@@ -325,16 +331,21 @@ export default function Portfolio() {
               <SectionHeading label="EDUCATION" title="Education" />
               <Card className="bg-gradient-to-br from-gray-800 to-gray-900 border-gray-700 shadow-xl">
                 <CardContent className="p-6 md:p-8">
-                  <h3 className="text-2xl font-bold text-white">{profile.degree}</h3>
-                  <p className="text-orange-accent mt-1 mb-6">{profile.school}</p>
-                  <h4 className="text-sm font-semibold text-gray-300 mb-3">Relevant coursework</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {coursework.map((c) => (
-                      <span key={c} className="px-3 py-1 bg-gray-700/50 text-gray-300 rounded-full text-sm">
-                        {c}
-                      </span>
-                    ))}
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                    <h3 className="text-xl font-bold text-white">{profile.school}</h3>
+                    <p className="text-gray-300 text-sm sm:text-base">{profile.city}</p>
                   </div>
+                  <p className="text-gray-300 italic mt-1">{profile.degree}</p>
+                  <p className="text-gray-300 leading-relaxed mt-4">
+                    <span className="font-semibold text-white">Relevant coursework: </span>
+                    {keyCoursework.join(", ")}.
+                  </p>
+                  <details className="mt-4 group">
+                    <summary className="cursor-pointer text-sm text-orange-accent hover:underline w-fit">
+                      View full coursework
+                    </summary>
+                    <p className="text-gray-400 text-sm leading-relaxed mt-3">{coursework.join(", ")}.</p>
+                  </details>
                 </CardContent>
               </Card>
             </div>

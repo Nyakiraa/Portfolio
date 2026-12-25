@@ -7,7 +7,7 @@ export type Project = {
   bullets: string[]
   tech: string[]
   links: ProjectLink[]
-  image?: { src: string; alt: string }
+  image?: { src: string; alt: string; fit?: "cover" | "contain"; bg?: string }
 }
 
 export type ProjectGroup = {
@@ -24,7 +24,8 @@ export const profile = {
   linkedinLabel: "linkedin.com/in/raphaelandreiabad",
   github: "https://github.com/Nyakiraa",
   githubLabel: "github.com/Nyakiraa",
-  school: "Ateneo de Naga University, Naga City",
+  school: "Ateneo de Naga University",
+  city: "Naga City, Philippines",
   degree: "Bachelor of Science in Information Technology",
   summary:
     "BS Information Technology student at Ateneo de Naga University with coursework in programming, database systems, networking, web technologies, information security and quality management. I build capstone-level systems, produce system design diagrams and documentation, and run hands-on security and software testing labs.",
@@ -46,6 +47,7 @@ export const projectGroups: ProjectGroup[] = [
           "Defended successfully and revised the system and manuscript against panel recommendations.",
         ],
         tech: ["ERD", "DFD", "Use Case", "Activity Diagram", "Requirements"],
+        image: { src: "/caterflex.webp", alt: "CaterFlex logo", fit: "contain", bg: "#14171a" },
         links: [
           { label: "Live site", href: "https://caterflex.vercel.app/", kind: "live" },
           { label: "Source", href: "https://github.com/akumabaito-beep/CaterFlex", kind: "code" },
@@ -61,6 +63,7 @@ export const projectGroups: ProjectGroup[] = [
           "Includes an admin dashboard for monitoring bookings, items, packages and key business metrics.",
         ],
         tech: ["Web app", "Booking", "Admin dashboard"],
+        image: { src: "/eventory.webp", alt: "EvenTory logo and tagline: Make Your Event Unforgettable", fit: "cover" },
         links: [
           { label: "Live site", href: "https://even-tory.vercel.app/", kind: "live" },
           { label: "Source", href: "https://github.com/Nyakiraa/eventory_", kind: "code" },
@@ -88,6 +91,7 @@ export const projectGroups: ProjectGroup[] = [
           "Built a food ordering app for school canteens, similar to foodpanda or Grab, using React Native.",
         ],
         tech: ["React Native"],
+        image: { src: "/golden-bites.webp", alt: "Golden Bites logo", fit: "cover" },
         links: [{ label: "Source", href: "https://github.com/Nyakiraa/Golden_Bites", kind: "code" }],
       },
       {
@@ -204,6 +208,19 @@ export const skillGroups: { title: string; subtitle: string; items: string[] }[]
     subtitle: "Diagrams and writing",
     items: ["draw.io (ERD, DFD, UML)", "LaTeX", "Technical writing", "Requirements analysis"],
   },
+]
+
+export const keyCoursework = [
+  "Advanced Database Systems",
+  "Information Assurance and Security 1 and 2",
+  "Systems Integration and Architecture",
+  "Quality Management",
+  "Computer Networking 1 and 2",
+  "Operating Systems",
+  "Web Systems and Technologies",
+  "Algorithms and Data Structures",
+  "Object-Oriented Programming",
+  "IT Capstone Project 1",
 ]
 
 export const coursework = [
